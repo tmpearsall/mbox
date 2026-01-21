@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entity Relationship Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        #graph {
+            width: 100%;
+            height: 800px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .node {
+            cursor: pointer;
+        }
+        
+        .node circle {
+            stroke: #fff;
+            stroke-width: 2px;
+        }
+        
+        .node text {
+            font-size: 12px;
+            pointer-events: none;
+        }
+        
+        .link {
+            stroke: #999;
+            stroke-opacity: 0.6;
+            stroke-width: 2px;
+        }
+        
+        .link-label {
+            font-size: 10px;
+            fill: #666;
+        }
+        
+        #info {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        h1 {
+            margin: 0 0 20px 0;
+        }
+        
+        .legend {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        
+        .legend-color {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <h1>Entity Relationship Knowledge Graph</h1>
+    
+    <div class="legend">
+        <div class="legend-item"><span class="legend-color" style="background: #ff6b6b;"></span>Companies</div>
+        <div class="legend-item"><span class="legend-color" style="background: #4ecdc4;"></span>People</div>
+        <div class="legend-item"><span class="legend-color" style="background: #95e1d3;"></span>Investors</div>
+        <div class="legend-item"><span class="legend-color" style="background: #f38181;"></span>Money</div>
+        <div class="legend-item"><span class="legend-color" style="background: #aa96da;"></span>Locations</div>
+        <div class="legend-item"><span class="legend-color" style="background: #fcbad3;"></span>Funding Rounds</div>
+    </div>
+    
+    <div id="graph"></div>
+    <div id="info">Click on nodes to see details</div>
+    
+    <script>
+        const data = {"nodes": [{"id": 0, "label": "Alveus Therapeutics", "type": "companie"}, {"id": 1, "label": "Valinor Enterprises", "type": "companie"}, {"id": 2, "label": "Biller Genie", "type": "companie"}, {"id": 3, "label": "Tucuvi", "type": "companie"}, {"id": 4, "label": "$7.8 billion", "type": "money"}, {"id": 5, "label": "$1.46 billion", "type": "money"}, {"id": 6, "label": "$160 million", "type": "money"}, {"id": 7, "label": "$108 million", "type": "money"}, {"id": 8, "label": "$630 million", "type": "money"}, {"id": 9, "label": "$400 million", "type": "money"}, {"id": 10, "label": "$9 billion", "type": "money"}, {"id": 11, "label": "$3 billion", "type": "money"}, {"id": 12, "label": "$1.7", "type": "money"}, {"id": 13, "label": "$125 million", "type": "money"}, {"id": 14, "label": "$250", "type": "money"}, {"id": 15, "label": "$76 million", "type": "money"}, {"id": 16, "label": "$175 million", "type": "money"}, {"id": 17, "label": "$305 million", "type": "money"}, {"id": 18, "label": "$100 million", "type": "money"}, {"id": 19, "label": "$54 million", "type": "money"}, {"id": 20, "label": "$85", "type": "money"}, {"id": 21, "label": "$15 million", "type": "money"}, {"id": 22, "label": "$22 million", "type": "money"}, {"id": 23, "label": "$11 million", "type": "money"}, {"id": 24, "label": "$12.8 million", "type": "money"}, {"id": 25, "label": "$21 million", "type": "money"}, {"id": 26, "label": "$50", "type": "money"}, {"id": 27, "label": "$30 million", "type": "money"}, {"id": 28, "label": "$20 million", "type": "money"}, {"id": 29, "label": "$13 million", "type": "money"}, {"id": 30, "label": "$7.5 million", "type": "money"}, {"id": 31, "label": "$7.2 million", "type": "money"}, {"id": 32, "label": "$2.2 million", "type": "money"}, {"id": 33, "label": "$100", "type": "money"}, {"id": 34, "label": "$2 billion", "type": "money"}, {"id": 35, "label": "$92 million", "type": "money"}, {"id": 36, "label": "$1.7 billion", "type": "money"}, {"id": 37, "label": "$1 billion", "type": "money"}, {"id": 38, "label": "$740 million", "type": "money"}, {"id": 39, "label": "$619 million", "type": "money"}, {"id": 40, "label": "$558 million", "type": "money"}, {"id": 41, "label": "Series A round", "type": "funding_round"}, {"id": 42, "label": "Series B round", "type": "funding_round"}, {"id": 43, "label": "Series F round", "type": "funding_round"}, {"id": 44, "label": "pre-seed round", "type": "funding_round"}, {"id": 45, "label": "Series A extension", "type": "funding_round"}, {"id": 46, "label": "Series D extension", "type": "funding_round"}, {"id": 47, "label": "seed round", "type": "funding_round"}, {"id": 48, "label": "Series C round", "type": "funding_round"}, {"id": 49, "label": "IPO", "type": "funding_round"}, {"id": 50, "label": "Massive Fund", "type": "investor"}, {"id": 51, "label": "Andera Partners", "type": "investor"}, {"id": 52, "label": "Omega Fund", "type": "investor"}, {"id": 53, "label": "Sanofi Capital", "type": "investor"}, {"id": 54, "label": "Kurma Partners", "type": "investor"}, {"id": 55, "label": "Kindred Ventures", "type": "investor"}, {"id": 56, "label": "Glade Brook Capital Partners", "type": "investor"}, {"id": 57, "label": "Leblon Capital", "type": "investor"}, {"id": 58, "label": "Fellows Fund", "type": "investor"}, {"id": 59, "label": "Alumni Ventures", "type": "investor"}, {"id": 60, "label": "Quadri Ventures", "type": "investor"}, {"id": 61, "label": "Vocal Ventures", "type": "investor"}, {"id": 62, "label": "Phosphor Capital", "type": "investor"}, {"id": 63, "label": "Sanofi Ventures", "type": "investor"}, {"id": 64, "label": "Deep Track Capital", "type": "investor"}, {"id": 65, "label": "Capital Management", "type": "investor"}, {"id": 66, "label": "Amplitude Ventures", "type": "investor"}, {"id": 67, "label": "Longwood Fund", "type": "investor"}, {"id": 68, "label": "Asahi Kasei Pharma Ventures", "type": "investor"}, {"id": 69, "label": "Soleus Capital", "type": "investor"}, {"id": 70, "label": "Cormorant Asset Management", "type": "investor"}, {"id": 71, "label": "Arch Venture Partners", "type": "investor"}, {"id": 72, "label": "Life Science Fund", "type": "investor"}, {"id": 73, "label": "Family Capital", "type": "investor"}, {"id": 74, "label": "Founders Fund", "type": "investor"}, {"id": 75, "label": "Red Cell Partners", "type": "investor"}, {"id": 76, "label": "Venture Capital", "type": "investor"}, {"id": 77, "label": "Fifth Down Capital", "type": "investor"}, {"id": 78, "label": "Big Fund", "type": "investor"}, {"id": 79, "label": "Collaborative Fund", "type": "investor"}, {"id": 80, "label": "Radian Capital", "type": "investor"}, {"id": 81, "label": "Siddhi Capital", "type": "investor"}, {"id": 82, "label": "Sofinnova Partners", "type": "investor"}, {"id": 83, "label": "West Capital", "type": "investor"}, {"id": 84, "label": "Flex Capital", "type": "investor"}, {"id": 85, "label": "Shaper Capital", "type": "investor"}, {"id": 86, "label": "Capital Partners", "type": "investor"}, {"id": 87, "label": "Streamlined Ventures", "type": "investor"}, {"id": 88, "label": "Frontline Ventures", "type": "investor"}, {"id": 89, "label": "Seaya Ventures", "type": "investor"}, {"id": 90, "label": "Tech Fund", "type": "investor"}, {"id": 91, "label": "Smaller Fund", "type": "investor"}, {"id": 92, "label": "Fusion Fund", "type": "investor"}, {"id": 93, "label": "Octopus Ventures", "type": "investor"}, {"id": 94, "label": "Counterview Capital", "type": "investor"}, {"id": 95, "label": "Cusp Capital", "type": "investor"}, {"id": 96, "label": "Idea Fund", "type": "investor"}, {"id": 97, "label": "The Perch Fund", "type": "investor"}, {"id": 98, "label": "Index Ventures", "type": "investor"}, {"id": 99, "label": "Healthcare Investors, Andera", "type": "location"}, {"id": 100, "label": "Sanofi Capital, Kurma", "type": "location"}, {"id": 101, "label": "Combinator, Kindred", "type": "location"}, {"id": 102, "label": "Ventures, Contrary", "type": "location"}, {"id": 103, "label": "Oliver Jung, Glade", "type": "location"}, {"id": 104, "label": "Capital Partners, Seven", "type": "location"}, {"id": 105, "label": "Stars, Leblon", "type": "location"}, {"id": 106, "label": "Capital, Fellows", "type": "location"}, {"id": 107, "label": "Fund, Alumni", "type": "location"}, {"id": 108, "label": "Ventures, Quadri", "type": "location"}, {"id": 109, "label": "Ventures, Vocal", "type": "location"}, {"id": 110, "label": "Ventures, Phosphor", "type": "location"}, {"id": 111, "label": "Cambridge, MA", "type": "location"}, {"id": 112, "label": "Track Capital, Atlas", "type": "location"}, {"id": 113, "label": "Venture, RA", "type": "location"}, {"id": 114, "label": "Capital Management, Frazier", "type": "location"}, {"id": 115, "label": "Longwood Fund, Asahi", "type": "location"}, {"id": 116, "label": "Capital Management, Fidelity", "type": "location"}, {"id": 117, "label": "Partners, Cormorant", "type": "location"}, {"id": 118, "label": "Daiwa Securities, Mitsui", "type": "location"}, {"id": 119, "label": "Sumitomo Insurance, Sumitomo", "type": "location"}, {"id": 120, "label": "General Catalyst, Founders", "type": "location"}, {"id": 121, "label": "Fund, Red", "type": "location"}, {"id": 122, "label": "Cell Partners, Narya", "type": "location"}, {"id": 123, "label": "Agronomics, Siddhi", "type": "location"}, {"id": 124, "label": "Alliance, Lift", "type": "location"}, {"id": 125, "label": "Galway, Ireland", "type": "location"}, {"id": 126, "label": "Combinator, Atlantic", "type": "location"}, {"id": 127, "label": "Bridge, Faber", "type": "location"}, {"id": 128, "label": "Bloomberg Beta, Flex", "type": "location"}, {"id": 129, "label": "Frontline Ventures, Seaya", "type": "location"}, {"id": 130, "label": "Flying Fish, Octopus", "type": "location"}, {"id": 131, "label": "Ventures, Entrepreneur", "type": "location"}, {"id": 132, "label": "Capital, Atomico", "type": "location"}, {"id": 133, "label": "San Mateo, CA", "type": "location"}, {"id": 134, "label": "Ron Conway, Paul", "type": "location"}, {"id": 135, "label": "Street, Suite", "type": "location"}, {"id": 136, "label": "San Francisco, CA", "type": "location"}, {"id": 137, "label": "January 9, 2026", "type": "date"}, {"id": 138, "label": "January 08, 2026", "type": "date"}], "links": []};
+        
+        const width = document.getElementById('graph').clientWidth;
+        const height = 800;
+        
+        const colorMap = {
+            'company': '#ff6b6b',
+            'person': '#4ecdc4',
+            'investor': '#95e1d3',
+            'money': '#f38181',
+            'location': '#aa96da',
+            'funding_round': '#fcbad3'
+        };
+        
+        const svg = d3.select('#graph')
+            .append('svg')
+            .attr('width', width)
+            .attr('height', height);
+        
+        const g = svg.append('g');
+        
+        // Add zoom
+        const zoom = d3.zoom()
+            .scaleExtent([0.1, 4])
+            .on('zoom', (event) => {
+                g.attr('transform', event.transform);
+            });
+        
+        svg.call(zoom);
+        
+        const simulation = d3.forceSimulation(data.nodes)
+            .force('link', d3.forceLink(data.links).id(d => d.id).distance(150))
+            .force('charge', d3.forceManyBody().strength(-300))
+            .force('center', d3.forceCenter(width / 2, height / 2))
+            .force('collision', d3.forceCollide().radius(50));
+        
+        const link = g.append('g')
+            .selectAll('line')
+            .data(data.links)
+            .enter()
+            .append('line')
+            .attr('class', 'link');
+        
+        const linkLabel = g.append('g')
+            .selectAll('text')
+            .data(data.links)
+            .enter()
+            .append('text')
+            .attr('class', 'link-label')
+            .text(d => d.relation);
+        
+        const node = g.append('g')
+            .selectAll('g')
+            .data(data.nodes)
+            .enter()
+            .append('g')
+            .attr('class', 'node')
+            .call(d3.drag()
+                .on('start', dragstarted)
+                .on('drag', dragged)
+                .on('end', dragended))
+            .on('click', showDetails);
+        
+        node.append('circle')
+            .attr('r', d => d.type === 'company' ? 12 : 8)
+            .attr('fill', d => colorMap[d.type] || '#999');
+        
+        node.append('text')
+            .attr('dx', 15)
+            .attr('dy', 4)
+            .text(d => d.label.length > 20 ? d.label.substring(0, 20) + '...' : d.label);
+        
+        simulation.on('tick', () => {
+            link
+                .attr('x1', d => d.source.x)
+                .attr('y1', d => d.source.y)
+                .attr('x2', d => d.target.x)
+                .attr('y2', d => d.target.y);
+            
+            linkLabel
+                .attr('x', d => (d.source.x + d.target.x) / 2)
+                .attr('y', d => (d.source.y + d.target.y) / 2);
+            
+            node.attr('transform', d => `translate(${d.x},${d.y})`);
+        });
+        
+        function dragstarted(event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+        
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+        
+        function dragended(event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+        
+        function showDetails(event, d) {
+            const connections = data.links.filter(l => l.source.id === d.id || l.target.id === d.id);
+            let html = `<h3>${d.label} (${d.type})</h3>`;
+            html += `<p><strong>Connections (${connections.length}):</strong></p><ul>`;
+            connections.forEach(l => {
+                if (l.source.id === d.id) {
+                    html += `<li>${l.relation} → ${l.target.label}</li>`;
+                } else {
+                    html += `<li>${l.source.label} → ${l.relation}</li>`;
+                }
+            });
+            html += '</ul>';
+            document.getElementById('info').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

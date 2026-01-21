@@ -1,0 +1,726 @@
+{
+  "entities": {
+    "companies": [
+      {
+        "name": "Alveus Therapeutics",
+        "type": "company",
+        "context": "Alveus Therapeutics , a two-year-old Philadelphia startup"
+      },
+      {
+        "name": "Valinor Enterprises",
+        "type": "company",
+        "context": "Valinor Enterprises , a two-year-old Baltimore startup"
+      },
+      {
+        "name": "Biller Genie",
+        "type": "company",
+        "context": "Biller Genie , a six-year-old Orlando startup"
+      },
+      {
+        "name": "Tucuvi",
+        "type": "company",
+        "context": "Tucuvi , a seven-year-old Madrid startup"
+      }
+    ],
+    "money": [
+      {
+        "amount": "$7.8 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$1.46 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$160 million",
+        "type": "money"
+      },
+      {
+        "amount": "$108 million",
+        "type": "money"
+      },
+      {
+        "amount": "$630 million",
+        "type": "money"
+      },
+      {
+        "amount": "$400 million",
+        "type": "money"
+      },
+      {
+        "amount": "$9 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$3 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$1.7",
+        "type": "money"
+      },
+      {
+        "amount": "$125 million",
+        "type": "money"
+      },
+      {
+        "amount": "$250",
+        "type": "money"
+      },
+      {
+        "amount": "$76 million",
+        "type": "money"
+      },
+      {
+        "amount": "$175 million",
+        "type": "money"
+      },
+      {
+        "amount": "$305 million",
+        "type": "money"
+      },
+      {
+        "amount": "$100 million",
+        "type": "money"
+      },
+      {
+        "amount": "$54 million",
+        "type": "money"
+      },
+      {
+        "amount": "$85",
+        "type": "money"
+      },
+      {
+        "amount": "$15 million",
+        "type": "money"
+      },
+      {
+        "amount": "$22 million",
+        "type": "money"
+      },
+      {
+        "amount": "$11 million",
+        "type": "money"
+      },
+      {
+        "amount": "$12.8 million",
+        "type": "money"
+      },
+      {
+        "amount": "$22 million",
+        "type": "money"
+      },
+      {
+        "amount": "$21 million",
+        "type": "money"
+      },
+      {
+        "amount": "$50",
+        "type": "money"
+      },
+      {
+        "amount": "$30 million",
+        "type": "money"
+      },
+      {
+        "amount": "$15 million",
+        "type": "money"
+      },
+      {
+        "amount": "$21 million",
+        "type": "money"
+      },
+      {
+        "amount": "$20 million",
+        "type": "money"
+      },
+      {
+        "amount": "$13 million",
+        "type": "money"
+      },
+      {
+        "amount": "$7.5 million",
+        "type": "money"
+      },
+      {
+        "amount": "$7.2 million",
+        "type": "money"
+      },
+      {
+        "amount": "$2.2 million",
+        "type": "money"
+      },
+      {
+        "amount": "$100",
+        "type": "money"
+      },
+      {
+        "amount": "$2 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$92 million",
+        "type": "money"
+      },
+      {
+        "amount": "$1.7 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$1 billion",
+        "type": "money"
+      },
+      {
+        "amount": "$740 million",
+        "type": "money"
+      },
+      {
+        "amount": "$100 million",
+        "type": "money"
+      },
+      {
+        "amount": "$619 million",
+        "type": "money"
+      },
+      {
+        "amount": "$558 million",
+        "type": "money"
+      },
+      {
+        "amount": "$9 billion",
+        "type": "money"
+      }
+    ],
+    "funding_rounds": [
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series B round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series B round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series F round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series F round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "pre-seed round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series B round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series B round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A extension",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series A round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series D extension",
+        "type": "funding_round"
+      },
+      {
+        "round": "seed round",
+        "type": "funding_round"
+      },
+      {
+        "round": "seed round",
+        "type": "funding_round"
+      },
+      {
+        "round": "Series C round",
+        "type": "funding_round"
+      },
+      {
+        "round": "IPO",
+        "type": "funding_round"
+      },
+      {
+        "round": "IPO",
+        "type": "funding_round"
+      }
+    ],
+    "investors": [
+      {
+        "name": "Massive Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Andera Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Omega Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Sanofi Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Kurma Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Kindred Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Glade Brook Capital Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Leblon Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Fellows Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Alumni Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Quadri Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Vocal Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Phosphor Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Sanofi Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Deep Track Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Capital Management",
+        "type": "investor"
+      },
+      {
+        "name": "Amplitude Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Longwood Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Asahi Kasei Pharma Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Capital Management",
+        "type": "investor"
+      },
+      {
+        "name": "Soleus Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Cormorant Asset Management",
+        "type": "investor"
+      },
+      {
+        "name": "Arch Venture Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Life Science Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Family Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Founders Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Red Cell Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Venture Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Fifth Down Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Big Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Collaborative Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Radian Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Siddhi Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Sofinnova Partners",
+        "type": "investor"
+      },
+      {
+        "name": "West Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Flex Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Shaper Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Capital Partners",
+        "type": "investor"
+      },
+      {
+        "name": "Streamlined Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Frontline Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Seaya Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Tech Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Smaller Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Fusion Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Octopus Ventures",
+        "type": "investor"
+      },
+      {
+        "name": "Counterview Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Cusp Capital",
+        "type": "investor"
+      },
+      {
+        "name": "Idea Fund",
+        "type": "investor"
+      },
+      {
+        "name": "The Perch Fund",
+        "type": "investor"
+      },
+      {
+        "name": "Index Ventures",
+        "type": "investor"
+      }
+    ],
+    "locations": [
+      {
+        "location": "Healthcare Investors, Andera",
+        "type": "location"
+      },
+      {
+        "location": "Sanofi Capital, Kurma",
+        "type": "location"
+      },
+      {
+        "location": "Combinator, Kindred",
+        "type": "location"
+      },
+      {
+        "location": "Ventures, Contrary",
+        "type": "location"
+      },
+      {
+        "location": "Oliver Jung, Glade",
+        "type": "location"
+      },
+      {
+        "location": "Capital Partners, Seven",
+        "type": "location"
+      },
+      {
+        "location": "Stars, Leblon",
+        "type": "location"
+      },
+      {
+        "location": "Capital, Fellows",
+        "type": "location"
+      },
+      {
+        "location": "Fund, Alumni",
+        "type": "location"
+      },
+      {
+        "location": "Ventures, Quadri",
+        "type": "location"
+      },
+      {
+        "location": "Ventures, Vocal",
+        "type": "location"
+      },
+      {
+        "location": "Ventures, Phosphor",
+        "type": "location"
+      },
+      {
+        "location": "Cambridge, MA",
+        "type": "location"
+      },
+      {
+        "location": "Track Capital, Atlas",
+        "type": "location"
+      },
+      {
+        "location": "Venture, RA",
+        "type": "location"
+      },
+      {
+        "location": "Capital Management, Frazier",
+        "type": "location"
+      },
+      {
+        "location": "Longwood Fund, Asahi",
+        "type": "location"
+      },
+      {
+        "location": "Cambridge, MA",
+        "type": "location"
+      },
+      {
+        "location": "Capital Management, Fidelity",
+        "type": "location"
+      },
+      {
+        "location": "Partners, Cormorant",
+        "type": "location"
+      },
+      {
+        "location": "Daiwa Securities, Mitsui",
+        "type": "location"
+      },
+      {
+        "location": "Sumitomo Insurance, Sumitomo",
+        "type": "location"
+      },
+      {
+        "location": "General Catalyst, Founders",
+        "type": "location"
+      },
+      {
+        "location": "Fund, Red",
+        "type": "location"
+      },
+      {
+        "location": "Cell Partners, Narya",
+        "type": "location"
+      },
+      {
+        "location": "Agronomics, Siddhi",
+        "type": "location"
+      },
+      {
+        "location": "Alliance, Lift",
+        "type": "location"
+      },
+      {
+        "location": "Galway, Ireland",
+        "type": "location"
+      },
+      {
+        "location": "Combinator, Atlantic",
+        "type": "location"
+      },
+      {
+        "location": "Bridge, Faber",
+        "type": "location"
+      },
+      {
+        "location": "Bloomberg Beta, Flex",
+        "type": "location"
+      },
+      {
+        "location": "Frontline Ventures, Seaya",
+        "type": "location"
+      },
+      {
+        "location": "Flying Fish, Octopus",
+        "type": "location"
+      },
+      {
+        "location": "Ventures, Entrepreneur",
+        "type": "location"
+      },
+      {
+        "location": "Capital, Atomico",
+        "type": "location"
+      },
+      {
+        "location": "San Mateo, CA",
+        "type": "location"
+      },
+      {
+        "location": "Ron Conway, Paul",
+        "type": "location"
+      },
+      {
+        "location": "Street, Suite",
+        "type": "location"
+      },
+      {
+        "location": "San Francisco, CA",
+        "type": "location"
+      }
+    ],
+    "dates": [
+      {
+        "date": "January 9, 2026",
+        "type": "date"
+      },
+      {
+        "date": "January 08, 2026",
+        "type": "date"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "source": "Blackstone",
+      "source_type": "investor",
+      "target": "The",
+      "target_type": "company",
+      "relation": "LED_INVESTMENT_IN",
+      "context": "The deal was led by Blackstone"
+    },
+    {
+      "source": "Diagonal Therapeutics",
+      "source_type": "company",
+      "target": "Cambridge, MA",
+      "target_type": "location",
+      "relation": "LOCATED_IN",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Diagonal Therapeutics , a four-year-old startup based in Cambridge, MA, that develops clustering antibody dru"
+    },
+    {
+      "source": "Parabilis Medicines",
+      "source_type": "company",
+      "target": "Cambridge, MA",
+      "target_type": "location",
+      "relation": "LOCATED_IN",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Parabilis Medicines , a ten-year-old company based in Cambridge, MA, that develops oncology drugs targeting i"
+    },
+    {
+      "source": "Luminate",
+      "source_type": "company",
+      "target": "Galway",
+      "target_type": "location",
+      "relation": "LOCATED_IN",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Luminate , an eight-year-old startup based in Galway, Ireland, that develops home-based cancer treatment tech"
+    },
+    {
+      "source": "Exits",
+      "source_type": "company",
+      "target": "San",
+      "target_type": "location",
+      "relation": "LOCATED_IN",
+      "context": "Together, these predictions highlight why intelligence-per-watt will shape the next wave of innovation.'a0 'a0 -108 Width13200 Width3 Width12600 Width"
+    },
+    {
+      "source": "Snowflake",
+      "source_type": "company",
+      "target": "Observe",
+      "target_type": "company",
+      "relation": "ACQUIRED",
+      "context": "Together, these predictions highlight why intelligence-per-watt will shape the next wave of innovation.'a0 'a0 -108 Width13200 Width3 Width12600 Width"
+    },
+    {
+      "source": "Corgi",
+      "source_type": "company",
+      "target": "$630 million",
+      "target_type": "money",
+      "relation": "VALUED_AT",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Corgi , a San Francisco startup that provides end-to-end insurance for startups, raised a $108 million round "
+    },
+    {
+      "source": "Cyera",
+      "source_type": "company",
+      "target": "$9 billion",
+      "target_type": "money",
+      "relation": "VALUED_AT",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Cyera , a five-year-old New York startup that helps organizations discover, classify, and protect sensitive d"
+    },
+    {
+      "source": "Pomelo Care",
+      "source_type": "company",
+      "target": "$1.7 billion",
+      "target_type": "money",
+      "relation": "VALUED_AT",
+      "context": "-108 Width13200 Width3 Width12600 Width3 Pomelo Care , a five-year-old New York startup that provides virtual healthcare for women and children, raise"
+    }
+  ],
+  "summary": {
+    "total_entities": 157,
+    "total_relationships": 9
+  }
+}

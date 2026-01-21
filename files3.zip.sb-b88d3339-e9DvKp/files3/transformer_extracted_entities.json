@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "model": "Fallback methods",
+    "total_entities": 48,
+    "categories": 4
+  },
+  "entities": {
+    "money": [
+      "$1 billion",
+      "$1.46 billion",
+      "$1.7",
+      "$1.7 billion",
+      "$100",
+      "$100 million",
+      "$108 million",
+      "$11 million",
+      "$12.8 million",
+      "$125 million",
+      "$13 million",
+      "$15 million",
+      "$160 million",
+      "$175 million",
+      "$2 billion",
+      "$2.2 million",
+      "$20 million",
+      "$21 million",
+      "$22 million",
+      "$250",
+      "$3 billion",
+      "$30 million",
+      "$305 million",
+      "$400 million",
+      "$50",
+      "$54 million",
+      "$558 million",
+      "$619 million",
+      "$630 million",
+      "$7.2 million",
+      "$7.5 million",
+      "$7.8 billion",
+      "$740 million",
+      "$76 million",
+      "$85",
+      "$9 billion",
+      "$92 million"
+    ],
+    "percentages": [
+      "10.7%",
+      "29%"
+    ],
+    "dates": [
+      "1999",
+      "2023",
+      "2025",
+      "2026",
+      "January 08, 2026",
+      "January 9, 2026",
+      "Wednesday"
+    ],
+    "email_addresses": [
+      "connie@strictlyvc.com",
+      "tmpearsall@aol.com"
+    ]
+  }
+}
